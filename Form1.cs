@@ -9,6 +9,11 @@ namespace CsvToDbApp
 {
     public partial class Form1 : Form
     {
+        private const int BatchSize = 10000;
+        private const int PageSize = 10000;
+        private const int MaxDisplayRows = 1000;
+        private const int CsvFieldCount = 6;
+
         public Form1()
         {
             InitializeComponent();
@@ -47,7 +52,19 @@ namespace CsvToDbApp
             if (openFileDialog1.ShowDialog() != DialogResult.OK) return;
 
             string filePath = openFileDialog1.FileName;
-            int batchSize = 10000;
+
+            if (Path.GetExtension(filePath).ToLower() != ".csv")
+            {
+                MessageBox.Show("Please select a .csv file.", "Invalid file format", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (new FileInfo(filePath).Length == 0)
+            {
+                MessageBox.Show("The selected file is empty.", "Empty file", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             int totalRecords = 0;
             int skippedRecords = 0;
             var batch = new List<Person>();
@@ -65,7 +82,7 @@ namespace CsvToDbApp
                         {
                             var parts = line.Split(';');
 
-                            if (parts.Length < 6)
+                            if (parts.Length < CsvFieldCount)
                             {
                                 skippedRecords++;
                                 continue;
@@ -85,7 +102,7 @@ namespace CsvToDbApp
                                 batch.Add(person);
                                 totalRecords++;
 
-                                if (batch.Count >= batchSize)
+                                if (batch.Count >= BatchSize)
                                 {
                                     db.Persons.AddRange(batch);
                                     db.SaveChanges();
@@ -105,12 +122,12 @@ namespace CsvToDbApp
                         db.SaveChanges();
                     }
 
-                    MessageBox.Show($"Успешно загружено: {totalRecords} записей.\nПропущено (битых): {skippedRecords} строк.", "Результат импорта");
+                    MessageBox.Show($"Successfully loaded: {totalRecords} records.\nSkipped (invalid): {skippedRecords} rows.", "Import Result");
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Ошибка при загрузке: {ex.Message}");
+                MessageBox.Show($"Error during import: {ex.Message}", "Import Error");
             }
 
             btnSearch_Click(sender, e);
@@ -123,16 +140,18 @@ namespace CsvToDbApp
                 using (var db = new AppDbContext())
                 {
                     var query = GetFilteredQuery(db);
-                    var results = query.Take(1000).ToList();
+                    var results = query.Take(MaxDisplayRows).ToList();
 
+                    dataGridView1.DataSource = null;
                     dataGridView1.DataSource = results;
+                    dataGridView1.Refresh();
 
-                    MessageBox.Show($"Найдено записей: {results.Count}");
+                    MessageBox.Show($"Found records: {results.Count}");
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Ошибка поиска: {ex.Message}");
+                MessageBox.Show($"Search error: {ex.Message}", "Error");
             }
         }
 
@@ -147,15 +166,14 @@ namespace CsvToDbApp
                     var worksheet = workbook.Worksheets.Add("Persons");
 
                     worksheet.Cell(1, 1).Value = "Id";
-                    worksheet.Cell(1, 2).Value = "Дата";
-                    worksheet.Cell(1, 3).Value = "Имя";
-                    worksheet.Cell(1, 4).Value = "Фамилия";
-                    worksheet.Cell(1, 5).Value = "Отчество";
-                    worksheet.Cell(1, 6).Value = "Город";
-                    worksheet.Cell(1, 7).Value = "Страна";
+                    worksheet.Cell(1, 2).Value = "Date";
+                    worksheet.Cell(1, 3).Value = "FirstName";
+                    worksheet.Cell(1, 4).Value = "LastName";
+                    worksheet.Cell(1, 5).Value = "SurName";
+                    worksheet.Cell(1, 6).Value = "City";
+                    worksheet.Cell(1, 7).Value = "Country";
 
                     int currentRow = 2;
-                    int pageSize = 10000;
                     int totalExported = 0;
 
                     using (var db = new AppDbContext())
@@ -165,18 +183,18 @@ namespace CsvToDbApp
 
                         if (totalCount == 0)
                         {
-                            MessageBox.Show("Нет данных для экспорта по выбранным фильтрам.");
+                            MessageBox.Show("No data to export with current filters.", "Export Error");
                             return;
                         }
 
-                        int pages = (int)Math.Ceiling((double)totalCount / pageSize);
+                        int pages = (int)Math.Ceiling((double)totalCount / PageSize);
 
                         for (int page = 0; page < pages; page++)
                         {
                             var batch = baseQuery
                                 .OrderBy(p => p.Id)
-                                .Skip(page * pageSize)
-                                .Take(pageSize)
+                                .Skip(page * PageSize)
+                                .Take(PageSize)
                                 .ToList();
 
                             foreach (var p in batch)
@@ -198,13 +216,23 @@ namespace CsvToDbApp
                     worksheet.Columns().AdjustToContents();
                     workbook.SaveAs(saveFileDialog1.FileName);
 
-                    MessageBox.Show($"Экспортировано {totalExported} записей в Excel.", "Успех");
+                    MessageBox.Show($"Exported {totalExported} records to Excel.", "Success");
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Ошибка при экспорте в Excel: {ex.Message}", "Ошибка");
+                MessageBox.Show($"Error exporting to Excel: {ex.Message}", "Export Error");
             }
+        }
+
+        private void btnResetFilters_Click(object sender, EventArgs e)
+        {
+            txtCity.Text = "";
+            txtLastName.Text = "";
+            txtFirstName.Text = "";
+            txtSurName.Text = "";
+            txtCountry.Text = "";
+            dtpDate.Checked = false;
         }
     }
 }

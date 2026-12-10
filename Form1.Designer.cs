@@ -40,15 +40,15 @@
             dtpDate = new DateTimePicker();
             btnExportExcel = new Button();
             saveFileDialog1 = new SaveFileDialog();
+            btnResetFilters = new Button();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             SuspendLayout();
             // 
             // btnLoadCsv
             // 
-            btnLoadCsv.Location = new Point(293, 14);
-            btnLoadCsv.Margin = new Padding(4, 5, 4, 5);
+            btnLoadCsv.Location = new Point(205, 8);
             btnLoadCsv.Name = "btnLoadCsv";
-            btnLoadCsv.Size = new Size(159, 38);
+            btnLoadCsv.Size = new Size(111, 23);
             btnLoadCsv.TabIndex = 0;
             btnLoadCsv.Text = "Загрузить CSV";
             btnLoadCsv.UseVisualStyleBackColor = true;
@@ -57,11 +57,10 @@
             // dataGridView1
             // 
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Location = new Point(198, 62);
-            dataGridView1.Margin = new Padding(4, 5, 4, 5);
+            dataGridView1.Location = new Point(139, 37);
             dataGridView1.Name = "dataGridView1";
             dataGridView1.RowHeadersWidth = 62;
-            dataGridView1.Size = new Size(764, 422);
+            dataGridView1.Size = new Size(535, 253);
             dataGridView1.TabIndex = 1;
             // 
             // openFileDialog1
@@ -71,45 +70,40 @@
             // City
             // 
             City.AutoSize = true;
-            City.Location = new Point(536, 592);
-            City.Margin = new Padding(4, 0, 4, 0);
+            City.Location = new Point(375, 355);
             City.Name = "City";
-            City.Size = new Size(42, 25);
+            City.Size = new Size(28, 15);
             City.TabIndex = 2;
             City.Text = "City";
             // 
             // LastName
             // 
             LastName.AutoSize = true;
-            LastName.Location = new Point(536, 498);
-            LastName.Margin = new Padding(4, 0, 4, 0);
+            LastName.Location = new Point(375, 299);
             LastName.Name = "LastName";
-            LastName.Size = new Size(90, 25);
+            LastName.Size = new Size(60, 15);
             LastName.TabIndex = 3;
             LastName.Text = "LastName";
             // 
             // txtCity
             // 
-            txtCity.Location = new Point(536, 622);
-            txtCity.Margin = new Padding(4, 5, 4, 5);
+            txtCity.Location = new Point(375, 373);
             txtCity.Name = "txtCity";
-            txtCity.Size = new Size(141, 31);
+            txtCity.Size = new Size(100, 23);
             txtCity.TabIndex = 4;
             // 
             // txtLastName
             // 
-            txtLastName.Location = new Point(536, 528);
-            txtLastName.Margin = new Padding(4, 5, 4, 5);
+            txtLastName.Location = new Point(375, 317);
             txtLastName.Name = "txtLastName";
-            txtLastName.Size = new Size(141, 31);
+            txtLastName.Size = new Size(100, 23);
             txtLastName.TabIndex = 5;
             // 
             // btnSearch
             // 
-            btnSearch.Location = new Point(996, 358);
-            btnSearch.Margin = new Padding(4, 5, 4, 5);
+            btnSearch.Location = new Point(694, 347);
             btnSearch.Name = "btnSearch";
-            btnSearch.Size = new Size(107, 38);
+            btnSearch.Size = new Size(75, 23);
             btnSearch.TabIndex = 6;
             btnSearch.Text = "Search";
             btnSearch.UseVisualStyleBackColor = true;
@@ -118,83 +112,104 @@
             // firstName
             // 
             firstName.AutoSize = true;
-            firstName.Location = new Point(198, 498);
+            firstName.Location = new Point(139, 299);
+            firstName.Margin = new Padding(2, 0, 2, 0);
             firstName.Name = "firstName";
-            firstName.Size = new Size(92, 25);
+            firstName.Size = new Size(61, 15);
             firstName.TabIndex = 7;
             firstName.Text = "FirstName";
             // 
             // surName
             // 
             surName.AutoSize = true;
-            surName.Location = new Point(855, 498);
+            surName.Location = new Point(554, 299);
+            surName.Margin = new Padding(2, 0, 2, 0);
             surName.Name = "surName";
-            surName.Size = new Size(85, 25);
+            surName.Size = new Size(56, 15);
             surName.TabIndex = 8;
             surName.Text = "SurName";
             // 
             // txtSurName
             // 
-            txtSurName.Location = new Point(855, 528);
+            txtSurName.Location = new Point(554, 317);
+            txtSurName.Margin = new Padding(2, 2, 2, 2);
             txtSurName.Name = "txtSurName";
-            txtSurName.Size = new Size(150, 31);
+            txtSurName.Size = new Size(106, 23);
             txtSurName.TabIndex = 9;
             // 
             // txtFirstName
             // 
-            txtFirstName.Location = new Point(198, 528);
+            txtFirstName.Location = new Point(139, 317);
+            txtFirstName.Margin = new Padding(2, 2, 2, 2);
             txtFirstName.Name = "txtFirstName";
-            txtFirstName.Size = new Size(150, 31);
+            txtFirstName.Size = new Size(106, 23);
             txtFirstName.TabIndex = 10;
             // 
             // date
             // 
             date.AutoSize = true;
-            date.Location = new Point(198, 592);
+            date.Location = new Point(139, 355);
+            date.Margin = new Padding(2, 0, 2, 0);
             date.Name = "date";
-            date.Size = new Size(49, 25);
+            date.Size = new Size(31, 15);
             date.TabIndex = 11;
             date.Text = "Date";
             // 
             // country
             // 
             country.AutoSize = true;
-            country.Location = new Point(855, 592);
+            country.Location = new Point(554, 355);
+            country.Margin = new Padding(2, 0, 2, 0);
             country.Name = "country";
-            country.Size = new Size(75, 25);
+            country.Size = new Size(50, 15);
             country.TabIndex = 12;
             country.Text = "Country";
             // 
             // txtCountry
             // 
-            txtCountry.Location = new Point(855, 622);
+            txtCountry.Location = new Point(554, 375);
+            txtCountry.Margin = new Padding(2, 2, 2, 2);
             txtCountry.Name = "txtCountry";
-            txtCountry.Size = new Size(150, 31);
+            txtCountry.Size = new Size(106, 23);
             txtCountry.TabIndex = 13;
             // 
             // dtpDate
             // 
-            dtpDate.Location = new Point(198, 620);
+            dtpDate.Checked = false;
+            dtpDate.Location = new Point(139, 372);
+            dtpDate.Margin = new Padding(2, 2, 2, 2);
             dtpDate.Name = "dtpDate";
             dtpDate.ShowCheckBox = true;
-            dtpDate.Size = new Size(300, 31);
+            dtpDate.Size = new Size(211, 23);
             dtpDate.TabIndex = 14;
             // 
             // btnExportExcel
             // 
-            btnExportExcel.Location = new Point(737, 18);
+            btnExportExcel.Location = new Point(516, 11);
+            btnExportExcel.Margin = new Padding(2, 2, 2, 2);
             btnExportExcel.Name = "btnExportExcel";
-            btnExportExcel.Size = new Size(134, 34);
+            btnExportExcel.Size = new Size(94, 20);
             btnExportExcel.TabIndex = 15;
             btnExportExcel.Text = "Export Excel";
             btnExportExcel.UseVisualStyleBackColor = true;
             btnExportExcel.Click += btnExportExcel_Click;
             // 
+            // btnResetFilters
+            // 
+            btnResetFilters.Location = new Point(366, 415);
+            btnResetFilters.Name = "btnResetFilters";
+            btnResetFilters.Size = new Size(123, 23);
+            btnResetFilters.TabIndex = 16;
+            btnResetFilters.Text = "Reset Filters";
+            btnResetFilters.UseVisualStyleBackColor = true;
+            btnResetFilters.Click += btnResetFilters_Click;
+            // 
             // Form1
             // 
-            AutoScaleDimensions = new SizeF(10F, 25F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1143, 750);
+            ClientSize = new Size(800, 450);
+            Controls.Add(btnResetFilters);
             Controls.Add(btnExportExcel);
             Controls.Add(dtpDate);
             Controls.Add(txtCountry);
@@ -211,7 +226,6 @@
             Controls.Add(City);
             Controls.Add(dataGridView1);
             Controls.Add(btnLoadCsv);
-            Margin = new Padding(4, 5, 4, 5);
             Name = "Form1";
             Text = "Form1";
             ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
@@ -239,5 +253,6 @@
         private DateTimePicker dtpDate;
         private Button btnExportExcel;
         private SaveFileDialog saveFileDialog1;
+        private Button btnResetFilters;
     }
 }
