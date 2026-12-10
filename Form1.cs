@@ -142,9 +142,7 @@ namespace CsvToDbApp
                     var query = GetFilteredQuery(db);
                     var results = query.Take(MaxDisplayRows).ToList();
 
-                    dataGridView1.DataSource = null;
                     dataGridView1.DataSource = results;
-                    dataGridView1.Refresh();
 
                     MessageBox.Show($"Found records: {results.Count}");
                 }
@@ -159,6 +157,8 @@ namespace CsvToDbApp
         {
             try
             {
+                saveFileDialog1.FileName = "Persons_Export.xlsx";
+                saveFileDialog1.Filter = "Excel Files|*.xlsx";
                 if (saveFileDialog1.ShowDialog() != DialogResult.OK) return;
 
                 using (var workbook = new XLWorkbook())
@@ -233,6 +233,71 @@ namespace CsvToDbApp
             txtSurName.Text = "";
             txtCountry.Text = "";
             dtpDate.Checked = false;
+        }
+
+        private void btnExportXml_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                saveFileDialogXml.FileName = "Persons_Export.xml";
+                saveFileDialogXml.Filter = "XML Files|*.xml";
+                if (saveFileDialogXml.ShowDialog() != DialogResult.OK) return;
+
+                using (var db = new AppDbContext())
+                {
+                    var baseQuery = GetFilteredQuery(db);
+                    int totalCount = baseQuery.Count();
+
+                    if (totalCount == 0)
+                    {
+                        MessageBox.Show("No data to export with current filters.", "Export Error");
+                        return;
+                    }
+
+                    using (var writer = System.Xml.XmlWriter.Create(saveFileDialogXml.FileName, new System.Xml.XmlWriterSettings { Indent = true }))
+                    {
+                        writer.WriteStartDocument();
+                        writer.WriteStartElement("TestProgram");
+
+                        int pages = (int)Math.Ceiling((double)totalCount / PageSize);
+                        int currentId = 1;
+
+                        for (int page = 0; page < pages; page++)
+                        {
+                            var batch = baseQuery
+                                .OrderBy(p => p.Id)
+                                .Skip(page * PageSize)
+                                .Take(PageSize)
+                                .ToList();
+
+                            foreach (var p in batch)
+                            {
+                                writer.WriteStartElement("Record");
+                                writer.WriteAttributeString("id", currentId.ToString());
+
+                                writer.WriteElementString("Date", p.Date.ToString("dd.MM.yyyy"));
+                                writer.WriteElementString("FirstName", p.FirstName);
+                                writer.WriteElementString("LastName", p.LastName);
+                                writer.WriteElementString("SurName", p.SurName);
+                                writer.WriteElementString("City", p.City);
+                                writer.WriteElementString("Country", p.Country);
+
+                                writer.WriteEndElement();
+                                currentId++;
+                            }
+                        }
+
+                        writer.WriteEndElement();
+                        writer.WriteEndDocument();
+                    }
+
+                    MessageBox.Show($"Exported {totalCount} records to XML.", "Success");
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error exporting to XML: {ex.Message}", "Export Error");
+            }
         }
     }
 }

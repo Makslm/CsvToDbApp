@@ -41,12 +41,14 @@
             btnExportExcel = new Button();
             saveFileDialog1 = new SaveFileDialog();
             btnResetFilters = new Button();
+            btnExportXml = new Button();
+            saveFileDialogXml = new SaveFileDialog();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             SuspendLayout();
             // 
             // btnLoadCsv
             // 
-            btnLoadCsv.Location = new Point(205, 8);
+            btnLoadCsv.Location = new Point(185, 8);
             btnLoadCsv.Name = "btnLoadCsv";
             btnLoadCsv.Size = new Size(111, 23);
             btnLoadCsv.TabIndex = 0;
@@ -132,7 +134,7 @@
             // txtSurName
             // 
             txtSurName.Location = new Point(554, 317);
-            txtSurName.Margin = new Padding(2, 2, 2, 2);
+            txtSurName.Margin = new Padding(2);
             txtSurName.Name = "txtSurName";
             txtSurName.Size = new Size(106, 23);
             txtSurName.TabIndex = 9;
@@ -140,7 +142,7 @@
             // txtFirstName
             // 
             txtFirstName.Location = new Point(139, 317);
-            txtFirstName.Margin = new Padding(2, 2, 2, 2);
+            txtFirstName.Margin = new Padding(2);
             txtFirstName.Name = "txtFirstName";
             txtFirstName.Size = new Size(106, 23);
             txtFirstName.TabIndex = 10;
@@ -168,7 +170,7 @@
             // txtCountry
             // 
             txtCountry.Location = new Point(554, 375);
-            txtCountry.Margin = new Padding(2, 2, 2, 2);
+            txtCountry.Margin = new Padding(2);
             txtCountry.Name = "txtCountry";
             txtCountry.Size = new Size(106, 23);
             txtCountry.TabIndex = 13;
@@ -177,7 +179,7 @@
             // 
             dtpDate.Checked = false;
             dtpDate.Location = new Point(139, 372);
-            dtpDate.Margin = new Padding(2, 2, 2, 2);
+            dtpDate.Margin = new Padding(2);
             dtpDate.Name = "dtpDate";
             dtpDate.ShowCheckBox = true;
             dtpDate.Size = new Size(211, 23);
@@ -185,8 +187,8 @@
             // 
             // btnExportExcel
             // 
-            btnExportExcel.Location = new Point(516, 11);
-            btnExportExcel.Margin = new Padding(2, 2, 2, 2);
+            btnExportExcel.Location = new Point(395, 8);
+            btnExportExcel.Margin = new Padding(2);
             btnExportExcel.Name = "btnExportExcel";
             btnExportExcel.Size = new Size(94, 20);
             btnExportExcel.TabIndex = 15;
@@ -204,11 +206,22 @@
             btnResetFilters.UseVisualStyleBackColor = true;
             btnResetFilters.Click += btnResetFilters_Click;
             // 
+            // btnExportXml
+            // 
+            btnExportXml.Location = new Point(585, 5);
+            btnExportXml.Name = "btnExportXml";
+            btnExportXml.Size = new Size(75, 23);
+            btnExportXml.TabIndex = 17;
+            btnExportXml.Text = "Export Xml";
+            btnExportXml.UseVisualStyleBackColor = true;
+            btnExportXml.Click += btnExportXml_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(btnExportXml);
             Controls.Add(btnResetFilters);
             Controls.Add(btnExportExcel);
             Controls.Add(dtpDate);
@@ -254,5 +267,7 @@
         private Button btnExportExcel;
         private SaveFileDialog saveFileDialog1;
         private Button btnResetFilters;
+        private Button btnExportXml;
+        private SaveFileDialog saveFileDialogXml;
     }
 }
