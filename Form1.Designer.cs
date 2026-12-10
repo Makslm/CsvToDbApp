@@ -38,12 +38,14 @@
             country = new Label();
             txtCountry = new TextBox();
             dtpDate = new DateTimePicker();
+            btnExportExcel = new Button();
+            saveFileDialog1 = new SaveFileDialog();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             SuspendLayout();
             // 
             // btnLoadCsv
             // 
-            btnLoadCsv.Location = new Point(502, 14);
+            btnLoadCsv.Location = new Point(293, 14);
             btnLoadCsv.Margin = new Padding(4, 5, 4, 5);
             btnLoadCsv.Name = "btnLoadCsv";
             btnLoadCsv.Size = new Size(159, 38);
@@ -178,11 +180,22 @@
             dtpDate.Size = new Size(300, 31);
             dtpDate.TabIndex = 14;
             // 
+            // btnExportExcel
+            // 
+            btnExportExcel.Location = new Point(737, 18);
+            btnExportExcel.Name = "btnExportExcel";
+            btnExportExcel.Size = new Size(134, 34);
+            btnExportExcel.TabIndex = 15;
+            btnExportExcel.Text = "Export Excel";
+            btnExportExcel.UseVisualStyleBackColor = true;
+            btnExportExcel.Click += btnExportExcel_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1143, 750);
+            Controls.Add(btnExportExcel);
             Controls.Add(dtpDate);
             Controls.Add(txtCountry);
             Controls.Add(country);
@@ -224,5 +237,7 @@
         private Label country;
         private TextBox txtCountry;
         private DateTimePicker dtpDate;
+        private Button btnExportExcel;
+        private SaveFileDialog saveFileDialog1;
     }
 }
