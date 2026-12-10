@@ -9,7 +9,7 @@ cities = ["Гомель", "Минск", "Брест", "Гродно", "Вите�
 countries = ["Беларусь", "Россия", "Казахстан"]
 
 start_date = datetime(2015, 1, 1)
-file_path = r"D:\CsvToDbApp\big_test.csv"
+file_path = "big_test.csv"
 
 with open(file_path, "w", newline="", encoding="utf-8") as f:
     writer = csv.writer(f, delimiter=";")
