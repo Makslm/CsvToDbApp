@@ -72,6 +72,20 @@ namespace CsvToDbApp
             {
                 MessageBox.Show($"Ошибка: {ex.Message}");
             }
+
+            btnSearch_Click(sender, e);
+        }
+
+        private void btnSearch_Click(object sender, EventArgs e)
+        {
+            using (var db = new AppDbContext())
+            {
+                var results = db.Persons.ToList();
+
+                dataGridView1.DataSource = results;
+
+                MessageBox.Show($"Загружено в таблицу: {results.Count} записей.");
+            }
         }
     }
 }
