@@ -78,13 +78,60 @@ namespace CsvToDbApp
 
         private void btnSearch_Click(object sender, EventArgs e)
         {
-            using (var db = new AppDbContext())
+            try
             {
-                var results = db.Persons.ToList();
+                using (var db = new AppDbContext())
+                {
+                    var query = db.Persons.AsQueryable();
 
-                dataGridView1.DataSource = results;
+                    if (!string.IsNullOrWhiteSpace(txtCity.Text))
+                    {
+                        string city = txtCity.Text.Trim();
+                        query = query.Where(p => p.City.Contains(city));
+                    }
 
-                MessageBox.Show($"Загружено в таблицу: {results.Count} записей.");
+                    if (!string.IsNullOrWhiteSpace(txtLastName.Text))
+                    {
+                        string lastName = txtLastName.Text.Trim();
+                        query = query.Where(p => p.LastName.Contains(lastName));
+                    }
+
+                    if (!string.IsNullOrWhiteSpace(txtFirstName.Text))
+                    {
+                        string firstName = txtFirstName.Text.Trim();
+                        query = query.Where(p => p.FirstName.Contains(firstName));
+                    }
+
+                    if (!string.IsNullOrWhiteSpace(txtSurName.Text))
+                    {
+                        string surName = txtSurName.Text.Trim();
+                        query = query.Where(p => p.SurName.Contains(surName));
+                    }
+
+                    if (!string.IsNullOrWhiteSpace(txtCountry.Text))
+                    {
+                        string country = txtCountry.Text.Trim();
+                        query = query.Where(p => p.Country.Contains(country));
+                    }
+
+                    if (dtpDate.Checked)
+                    {
+                        DateTime selectedDate = dtpDate.Value.Date;
+                        query = query.Where(p => p.Date == selectedDate);
+                    }
+
+                    var results = query.Take(1000).ToList();
+
+                    dataGridView1.DataSource = null;
+                    dataGridView1.DataSource = results;
+                    dataGridView1.Refresh();
+
+                    MessageBox.Show($"Найдено записей: {results.Count}");
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка поиска: {ex.Message}");
             }
         }
     }

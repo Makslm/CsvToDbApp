@@ -25,17 +25,25 @@
             btnLoadCsv = new Button();
             dataGridView1 = new DataGridView();
             openFileDialog1 = new OpenFileDialog();
-            txtCity = new Label();
-            txtLastName = new Label();
-            textBox1 = new TextBox();
-            textBox2 = new TextBox();
+            City = new Label();
+            LastName = new Label();
+            txtCity = new TextBox();
+            txtLastName = new TextBox();
             btnSearch = new Button();
+            firstName = new Label();
+            surName = new Label();
+            txtSurName = new TextBox();
+            txtFirstName = new TextBox();
+            date = new Label();
+            country = new Label();
+            txtCountry = new TextBox();
+            dtpDate = new DateTimePicker();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             SuspendLayout();
             // 
             // btnLoadCsv
             // 
-            btnLoadCsv.Location = new Point(493, 73);
+            btnLoadCsv.Location = new Point(502, 14);
             btnLoadCsv.Margin = new Padding(4, 5, 4, 5);
             btnLoadCsv.Name = "btnLoadCsv";
             btnLoadCsv.Size = new Size(159, 38);
@@ -47,7 +55,7 @@
             // dataGridView1
             // 
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Location = new Point(203, 122);
+            dataGridView1.Location = new Point(198, 62);
             dataGridView1.Margin = new Padding(4, 5, 4, 5);
             dataGridView1.Name = "dataGridView1";
             dataGridView1.RowHeadersWidth = 62;
@@ -58,45 +66,45 @@
             // 
             openFileDialog1.FileName = "openFileDialog1";
             // 
+            // City
+            // 
+            City.AutoSize = true;
+            City.Location = new Point(536, 592);
+            City.Margin = new Padding(4, 0, 4, 0);
+            City.Name = "City";
+            City.Size = new Size(42, 25);
+            City.TabIndex = 2;
+            City.Text = "City";
+            // 
+            // LastName
+            // 
+            LastName.AutoSize = true;
+            LastName.Location = new Point(536, 498);
+            LastName.Margin = new Padding(4, 0, 4, 0);
+            LastName.Name = "LastName";
+            LastName.Size = new Size(90, 25);
+            LastName.TabIndex = 3;
+            LastName.Text = "LastName";
+            // 
             // txtCity
             // 
-            txtCity.AutoSize = true;
-            txtCity.Location = new Point(281, 575);
-            txtCity.Margin = new Padding(4, 0, 4, 0);
+            txtCity.Location = new Point(536, 622);
+            txtCity.Margin = new Padding(4, 5, 4, 5);
             txtCity.Name = "txtCity";
-            txtCity.Size = new Size(42, 25);
-            txtCity.TabIndex = 2;
-            txtCity.Text = "City";
+            txtCity.Size = new Size(141, 31);
+            txtCity.TabIndex = 4;
             // 
             // txtLastName
             // 
-            txtLastName.AutoSize = true;
-            txtLastName.Location = new Point(690, 575);
-            txtLastName.Margin = new Padding(4, 0, 4, 0);
+            txtLastName.Location = new Point(536, 528);
+            txtLastName.Margin = new Padding(4, 5, 4, 5);
             txtLastName.Name = "txtLastName";
-            txtLastName.Size = new Size(90, 25);
-            txtLastName.TabIndex = 3;
-            txtLastName.Text = "LastName";
-            // 
-            // textBox1
-            // 
-            textBox1.Location = new Point(281, 638);
-            textBox1.Margin = new Padding(4, 5, 4, 5);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(141, 31);
-            textBox1.TabIndex = 4;
-            // 
-            // textBox2
-            // 
-            textBox2.Location = new Point(690, 638);
-            textBox2.Margin = new Padding(4, 5, 4, 5);
-            textBox2.Name = "textBox2";
-            textBox2.Size = new Size(141, 31);
-            textBox2.TabIndex = 5;
+            txtLastName.Size = new Size(141, 31);
+            txtLastName.TabIndex = 5;
             // 
             // btnSearch
             // 
-            btnSearch.Location = new Point(979, 645);
+            btnSearch.Location = new Point(996, 358);
             btnSearch.Margin = new Padding(4, 5, 4, 5);
             btnSearch.Name = "btnSearch";
             btnSearch.Size = new Size(107, 38);
@@ -105,16 +113,89 @@
             btnSearch.UseVisualStyleBackColor = true;
             btnSearch.Click += btnSearch_Click;
             // 
+            // firstName
+            // 
+            firstName.AutoSize = true;
+            firstName.Location = new Point(198, 498);
+            firstName.Name = "firstName";
+            firstName.Size = new Size(92, 25);
+            firstName.TabIndex = 7;
+            firstName.Text = "FirstName";
+            // 
+            // surName
+            // 
+            surName.AutoSize = true;
+            surName.Location = new Point(855, 498);
+            surName.Name = "surName";
+            surName.Size = new Size(85, 25);
+            surName.TabIndex = 8;
+            surName.Text = "SurName";
+            // 
+            // txtSurName
+            // 
+            txtSurName.Location = new Point(855, 528);
+            txtSurName.Name = "txtSurName";
+            txtSurName.Size = new Size(150, 31);
+            txtSurName.TabIndex = 9;
+            // 
+            // txtFirstName
+            // 
+            txtFirstName.Location = new Point(198, 528);
+            txtFirstName.Name = "txtFirstName";
+            txtFirstName.Size = new Size(150, 31);
+            txtFirstName.TabIndex = 10;
+            // 
+            // date
+            // 
+            date.AutoSize = true;
+            date.Location = new Point(198, 592);
+            date.Name = "date";
+            date.Size = new Size(49, 25);
+            date.TabIndex = 11;
+            date.Text = "Date";
+            // 
+            // country
+            // 
+            country.AutoSize = true;
+            country.Location = new Point(855, 592);
+            country.Name = "country";
+            country.Size = new Size(75, 25);
+            country.TabIndex = 12;
+            country.Text = "Country";
+            // 
+            // txtCountry
+            // 
+            txtCountry.Location = new Point(855, 622);
+            txtCountry.Name = "txtCountry";
+            txtCountry.Size = new Size(150, 31);
+            txtCountry.TabIndex = 13;
+            // 
+            // dtpDate
+            // 
+            dtpDate.Location = new Point(198, 620);
+            dtpDate.Name = "dtpDate";
+            dtpDate.ShowCheckBox = true;
+            dtpDate.Size = new Size(300, 31);
+            dtpDate.TabIndex = 14;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1143, 750);
+            Controls.Add(dtpDate);
+            Controls.Add(txtCountry);
+            Controls.Add(country);
+            Controls.Add(date);
+            Controls.Add(txtFirstName);
+            Controls.Add(txtSurName);
+            Controls.Add(surName);
+            Controls.Add(firstName);
             Controls.Add(btnSearch);
-            Controls.Add(textBox2);
-            Controls.Add(textBox1);
             Controls.Add(txtLastName);
             Controls.Add(txtCity);
+            Controls.Add(LastName);
+            Controls.Add(City);
             Controls.Add(dataGridView1);
             Controls.Add(btnLoadCsv);
             Margin = new Padding(4, 5, 4, 5);
@@ -130,10 +211,18 @@
         private Button btnLoadCsv;
         private DataGridView dataGridView1;
         private OpenFileDialog openFileDialog1;
-        private Label txtCity;
-        private Label txtLastName;
-        private TextBox textBox1;
-        private TextBox textBox2;
+        private Label City;
+        private Label LastName;
+        private TextBox txtCity;
+        private TextBox txtLastName;
         private Button btnSearch;
+        private Label firstName;
+        private Label surName;
+        private TextBox txtSurName;
+        private TextBox txtFirstName;
+        private Label date;
+        private Label country;
+        private TextBox txtCountry;
+        private DateTimePicker dtpDate;
     }
 }
