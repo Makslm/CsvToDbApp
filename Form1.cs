@@ -19,6 +19,7 @@ namespace CsvToDbApp
             string filePath = openFileDialog1.FileName;
             int batchSize = 10000;
             int totalRecords = 0;
+            int skippedRecords = 0;
             var batch = new List<Person>();
 
             try
@@ -33,7 +34,12 @@ namespace CsvToDbApp
                         while ((line = reader.ReadLine()) != null)
                         {
                             var parts = line.Split(';');
-                            if (parts.Length < 6) continue;
+
+                            if (parts.Length < 6)
+                            {
+                                skippedRecords++;
+                                continue;
+                            }
 
                             if (DateTime.TryParse(parts[0], out DateTime date))
                             {
@@ -56,6 +62,10 @@ namespace CsvToDbApp
                                     batch.Clear();
                                 }
                             }
+                            else
+                            {
+                                skippedRecords++;
+                            }
                         }
                     }
 
@@ -65,12 +75,12 @@ namespace CsvToDbApp
                         db.SaveChanges();
                     }
 
-                    MessageBox.Show($"Загружено {totalRecords} записей.");
+                    MessageBox.Show($"Успешно загружено: {totalRecords} записей.\nПропущено (битых): {skippedRecords} строк.", "Результат импорта");
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Ошибка: {ex.Message}");
+                MessageBox.Show($"Ошибка при загрузке: {ex.Message}");
             }
 
             btnSearch_Click(sender, e);
