@@ -8,7 +8,7 @@ sur_names = ["Иванович", "Петрович", "Сидорович", "Ма
 cities = ["Гомель", "Минск", "Брест", "Гродно", "Витебск"]
 countries = ["Беларусь", "Россия", "Казахстан"]
 
-start_date = datetime(2015, 1, 1)
+start_date = datetime(2026, 1, 1)
 file_path = "big_test.csv"
 
 with open(file_path, "w", newline="", encoding="utf-8") as f:
