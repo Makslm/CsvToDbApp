@@ -5,6 +5,12 @@ namespace CsvToDbApp
 {
     public class PersonFilterService
     {
+        public bool IsValidInput(string input)
+        {
+            if (string.IsNullOrWhiteSpace(input)) return true;
+            return input.All(c => char.IsLetter(c) || c == ' ' || c == '-');
+        }
+
         public IQueryable<Person> BuildQuery(
             AppDbContext db,
             string city, string lastName, string firstName, string surName, string country, DateTime? date)

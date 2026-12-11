@@ -25,19 +25,18 @@ namespace CsvToDbApp
             return _filterService.BuildQuery(db, txtCity.Text, txtLastName.Text, txtFirstName.Text, txtSurName.Text, txtCountry.Text, selectedDate);
         }
 
-        private bool IsValidInput(string input)
+        private bool AreFiltersValid()
         {
-            if (string.IsNullOrWhiteSpace(input)) return true;
-            return input.All(c => char.IsLetter(c) || c == ' ' || c == '-');
+            return _filterService.IsValidInput(txtCity.Text) &&
+                   _filterService.IsValidInput(txtLastName.Text) &&
+                   _filterService.IsValidInput(txtFirstName.Text) &&
+                   _filterService.IsValidInput(txtSurName.Text) &&
+                   _filterService.IsValidInput(txtCountry.Text);
         }
 
         private void LoadDataToGrid()
         {
-            if (!IsValidInput(txtCity.Text) ||
-                !IsValidInput(txtLastName.Text) ||
-                !IsValidInput(txtFirstName.Text) ||
-                !IsValidInput(txtSurName.Text) ||
-                !IsValidInput(txtCountry.Text))
+            if (!AreFiltersValid())
             {
                 MessageBox.Show("Search fields can contain only letters, spaces, and hyphens.", "Invalid input", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
@@ -96,11 +95,7 @@ namespace CsvToDbApp
 
         private void btnExportExcel_Click(object sender, EventArgs e)
         {
-            if (!IsValidInput(txtCity.Text) ||
-                !IsValidInput(txtLastName.Text) ||
-                !IsValidInput(txtFirstName.Text) ||
-                !IsValidInput(txtSurName.Text) ||
-                !IsValidInput(txtCountry.Text))
+            if (!AreFiltersValid())
             {
                 MessageBox.Show("Filter fields can contain only letters, spaces, and hyphens.", "Invalid input", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
@@ -134,11 +129,7 @@ namespace CsvToDbApp
 
         private void btnExportXml_Click(object sender, EventArgs e)
         {
-            if (!IsValidInput(txtCity.Text) ||
-                !IsValidInput(txtLastName.Text) ||
-                !IsValidInput(txtFirstName.Text) ||
-                !IsValidInput(txtSurName.Text) ||
-                !IsValidInput(txtCountry.Text))
+            if (!AreFiltersValid())
             {
                 MessageBox.Show("Filter fields can contain only letters, spaces, and hyphens.", "Invalid input", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
