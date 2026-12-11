@@ -483,5 +483,5 @@ $RECYCLE.BIN/
 
 big_test.csv
 
-Persons_Exports.xlxs
-Persons_Exports.xml
+*.xlxs
+*.xml

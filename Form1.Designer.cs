@@ -48,7 +48,7 @@
             // 
             // btnLoadCsv
             // 
-            btnLoadCsv.Location = new Point(185, 8);
+            btnLoadCsv.Location = new Point(173, 5);
             btnLoadCsv.Name = "btnLoadCsv";
             btnLoadCsv.Size = new Size(111, 23);
             btnLoadCsv.TabIndex = 0;
@@ -103,7 +103,7 @@
             // 
             // btnSearch
             // 
-            btnSearch.Location = new Point(694, 347);
+            btnSearch.Location = new Point(510, 458);
             btnSearch.Name = "btnSearch";
             btnSearch.Size = new Size(75, 23);
             btnSearch.TabIndex = 6;
@@ -187,10 +187,10 @@
             // 
             // btnExportExcel
             // 
-            btnExportExcel.Location = new Point(395, 8);
+            btnExportExcel.Location = new Point(363, 5);
             btnExportExcel.Margin = new Padding(2);
             btnExportExcel.Name = "btnExportExcel";
-            btnExportExcel.Size = new Size(94, 20);
+            btnExportExcel.Size = new Size(94, 23);
             btnExportExcel.TabIndex = 15;
             btnExportExcel.Text = "Export Excel";
             btnExportExcel.UseVisualStyleBackColor = true;
@@ -198,7 +198,7 @@
             // 
             // btnResetFilters
             // 
-            btnResetFilters.Location = new Point(366, 415);
+            btnResetFilters.Location = new Point(209, 458);
             btnResetFilters.Name = "btnResetFilters";
             btnResetFilters.Size = new Size(123, 23);
             btnResetFilters.TabIndex = 16;
@@ -208,7 +208,7 @@
             // 
             // btnExportXml
             // 
-            btnExportXml.Location = new Point(585, 5);
+            btnExportXml.Location = new Point(554, 5);
             btnExportXml.Name = "btnExportXml";
             btnExportXml.Size = new Size(75, 23);
             btnExportXml.TabIndex = 17;
@@ -220,7 +220,7 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(800, 517);
             Controls.Add(btnExportXml);
             Controls.Add(btnResetFilters);
             Controls.Add(btnExportExcel);
