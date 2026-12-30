@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.EntityFrameworkCore;
+using System;
 using System.Linq;
 
 namespace CsvToDbApp
@@ -15,7 +16,7 @@ namespace CsvToDbApp
             AppDbContext db,
             string city, string lastName, string firstName, string surName, string country, DateTime? date)
         {
-            var query = db.Persons.AsQueryable();
+            var query = db.Persons.AsNoTracking().AsQueryable();
 
             if (!string.IsNullOrWhiteSpace(city))
                 query = query.Where(p => p.City.Contains(city.Trim()));
