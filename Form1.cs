@@ -92,17 +92,25 @@ namespace CsvToDbApp
             btnSearch.Enabled = false;
             try
             {
-                var results = await Task.Run(() =>
+                var result = await Task.Run(() =>
                 {
                     using (var db = new AppDbContext())
                     {
                         var query = GetFilteredQuery(db);
-                        return query.Take(MaxDisplayRows).ToList();
+
+                        int totalCount = query.Count();
+
+                        var results = query
+                            .OrderBy(p => p.Id)
+                            .Take(MaxDisplayRows)
+                            .ToList();
+
+                        return new { TotalCount = totalCount, Results = results };
                     }
                 });
 
-                dataGridView1.DataSource = results;
-                MessageBox.Show($"Found records: {results.Count}");
+                dataGridView1.DataSource = result.Results;
+                MessageBox.Show($"Found records: {result.TotalCount}. Displayed: {result.Results.Count}.");
             }
             catch (Exception ex)
             {
