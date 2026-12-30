@@ -57,7 +57,13 @@ namespace CsvToDbApp
             try
             {
                 var result = await Task.Run(() => _csvImporter.Import(filePath));
-                MessageBox.Show($"Successfully loaded: {result.TotalRecords} records.\nSkipped (invalid): {result.SkippedRecords} rows.", "Import Result");
+                MessageBox.Show(
+                    $"Successfully loaded: {result.TotalRecords} records.\n" +
+                    $"Skipped: {result.SkippedRecords} rows.\n" +
+                    $"  - Invalid field count: {result.InvalidFieldCount}\n" +
+                    $"  - Invalid date: {result.InvalidDateCount}\n" +
+                    $"  - Empty fields: {result.EmptyFieldCount}",
+                    "Import Result");
                 await LoadDataToGridAsync();
             }
             catch (Exception ex)

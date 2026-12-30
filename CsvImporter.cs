@@ -14,6 +14,9 @@ namespace CsvToDbApp
         {
             int totalRecords = 0;
             int skippedRecords = 0;
+            int invalidFieldCount = 0;
+            int invalidDateCount = 0;
+            int emptyFieldCount = 0;
             var batch = new List<Person>();
 
             using (var reader = new StreamReader(filePath))
@@ -28,9 +31,21 @@ namespace CsvToDbApp
                         {
                             var parts = line.Split(';');
 
-                            if (parts.Length < CsvFieldCount)
+                            if (parts.Length != CsvFieldCount)
                             {
                                 skippedRecords++;
+                                invalidFieldCount++;
+                                continue;
+                            }
+
+                            if (string.IsNullOrWhiteSpace(parts[1]) ||
+                                string.IsNullOrWhiteSpace(parts[2]) ||
+                                string.IsNullOrWhiteSpace(parts[3]) ||
+                                string.IsNullOrWhiteSpace(parts[4]) ||
+                                string.IsNullOrWhiteSpace(parts[5]))
+                            {
+                                skippedRecords++;
+                                emptyFieldCount++;
                                 continue;
                             }
 
@@ -39,11 +54,11 @@ namespace CsvToDbApp
                                 var person = new Person
                                 {
                                     Date = date,
-                                    FirstName = parts[1],
-                                    LastName = parts[2],
-                                    SurName = parts[3],
-                                    City = parts[4],
-                                    Country = parts[5]
+                                    FirstName = parts[1].Trim(),
+                                    LastName = parts[2].Trim(),
+                                    SurName = parts[3].Trim(),
+                                    City = parts[4].Trim(),
+                                    Country = parts[5].Trim()
                                 };
                                 batch.Add(person);
                                 totalRecords++;
@@ -59,6 +74,7 @@ namespace CsvToDbApp
                             else
                             {
                                 skippedRecords++;
+                                invalidDateCount++;
                             }
                         }
 
@@ -70,7 +86,7 @@ namespace CsvToDbApp
                         }
 
                         transaction.Commit();
-                        return new ImportResult(totalRecords, skippedRecords);
+                        return new ImportResult(totalRecords, skippedRecords, invalidFieldCount, invalidDateCount, emptyFieldCount);
                     }
                     catch
                     {
@@ -86,11 +102,17 @@ namespace CsvToDbApp
     {
         public int TotalRecords { get; }
         public int SkippedRecords { get; }
+        public int InvalidFieldCount { get; }
+        public int InvalidDateCount { get; }
+        public int EmptyFieldCount { get; }
 
-        public ImportResult(int totalRecords, int skippedRecords)
+        public ImportResult(int totalRecords, int skippedRecords, int invalidFieldCount, int invalidDateCount, int emptyFieldCount)
         {
             TotalRecords = totalRecords;
             SkippedRecords = skippedRecords;
+            InvalidFieldCount = invalidFieldCount;
+            InvalidDateCount = invalidDateCount;
+            EmptyFieldCount = emptyFieldCount;
         }
     }
 }
