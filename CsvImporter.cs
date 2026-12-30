@@ -16,59 +16,69 @@ namespace CsvToDbApp
             int skippedRecords = 0;
             var batch = new List<Person>();
 
-            using (var db = new AppDbContext())
+            using (var reader = new StreamReader(filePath))
             {
-                using (var reader = new StreamReader(filePath))
+                using (var db = new AppDbContext())
                 {
-                    string? line;
-                    while ((line = reader.ReadLine()) != null)
+                    using var transaction = db.Database.BeginTransaction();
+                    try
                     {
-                        var parts = line.Split(';');
-
-                        if (parts.Length < CsvFieldCount)
+                        string? line;
+                        while ((line = reader.ReadLine()) != null)
                         {
-                            skippedRecords++;
-                            continue;
-                        }
+                            var parts = line.Split(';');
 
-                        if (DateTime.TryParseExact(parts[0], "dd.MM.yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime date))
-                        {
-                            var person = new Person
+                            if (parts.Length < CsvFieldCount)
                             {
-                                Date = date,
-                                FirstName = parts[1],
-                                LastName = parts[2],
-                                SurName = parts[3],
-                                City = parts[4],
-                                Country = parts[5]
-                            };
-                            batch.Add(person);
-                            totalRecords++;
+                                skippedRecords++;
+                                continue;
+                            }
 
-                            if (batch.Count >= BatchSize)
+                            if (DateTime.TryParseExact(parts[0], "dd.MM.yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime date))
                             {
-                                db.Persons.AddRange(batch);
-                                db.SaveChanges();
-                                db.ChangeTracker.Clear();
-                                batch.Clear();
+                                var person = new Person
+                                {
+                                    Date = date,
+                                    FirstName = parts[1],
+                                    LastName = parts[2],
+                                    SurName = parts[3],
+                                    City = parts[4],
+                                    Country = parts[5]
+                                };
+                                batch.Add(person);
+                                totalRecords++;
+
+                                if (batch.Count >= BatchSize)
+                                {
+                                    db.Persons.AddRange(batch);
+                                    db.SaveChanges();
+                                    db.ChangeTracker.Clear();
+                                    batch.Clear();
+                                }
+                            }
+                            else
+                            {
+                                skippedRecords++;
                             }
                         }
-                        else
+
+                        if (batch.Count > 0)
                         {
-                            skippedRecords++;
+                            db.Persons.AddRange(batch);
+                            db.SaveChanges();
+                            db.ChangeTracker.Clear();
                         }
+
+                        transaction.Commit();
+                        return new ImportResult(totalRecords, skippedRecords);
+                    }
+                    catch
+                    {
+                        transaction.Rollback();
+                        throw;
                     }
                 }
-
-                if (batch.Count > 0)
-                {
-                    db.Persons.AddRange(batch);
-                    db.SaveChanges();
-                    db.ChangeTracker.Clear();
-                }
             }
-
-            return new ImportResult(totalRecords, skippedRecords);
         }
     }
 
