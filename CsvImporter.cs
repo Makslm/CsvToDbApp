@@ -49,6 +49,7 @@ namespace CsvToDbApp
                             {
                                 db.Persons.AddRange(batch);
                                 db.SaveChanges();
+                                db.ChangeTracker.Clear();
                                 batch.Clear();
                             }
                         }
@@ -63,6 +64,7 @@ namespace CsvToDbApp
                 {
                     db.Persons.AddRange(batch);
                     db.SaveChanges();
+                    db.ChangeTracker.Clear();
                 }
             }
 
