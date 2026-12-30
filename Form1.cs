@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Linq;
 using System.Windows.Forms;
+using System.Threading.Tasks;
 
 namespace CsvToDbApp
 {
@@ -34,31 +35,7 @@ namespace CsvToDbApp
                    _filterService.IsValidInput(txtCountry.Text);
         }
 
-        private void LoadDataToGrid()
-        {
-            if (!AreFiltersValid())
-            {
-                MessageBox.Show("Search fields can contain only letters, spaces, and hyphens.", "Invalid input", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            try
-            {
-                using (var db = new AppDbContext())
-                {
-                    var query = GetFilteredQuery(db);
-                    var results = query.Take(MaxDisplayRows).ToList();
-                    dataGridView1.DataSource = results;
-                    MessageBox.Show($"Found records: {results.Count}");
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Search error: {ex.Message}", "Error");
-            }
-        }
-
-        private void btnLoadCsv_Click(object sender, EventArgs e)
+        private async void btnLoadCsv_Click(object sender, EventArgs e)
         {
             if (openFileDialog1.ShowDialog() != DialogResult.OK) return;
 
@@ -76,24 +53,62 @@ namespace CsvToDbApp
                 return;
             }
 
+            btnLoadCsv.Enabled = false;
             try
             {
-                var result = _csvImporter.Import(filePath);
+                var result = await Task.Run(() => _csvImporter.Import(filePath));
                 MessageBox.Show($"Successfully loaded: {result.TotalRecords} records.\nSkipped (invalid): {result.SkippedRecords} rows.", "Import Result");
-                LoadDataToGrid();
+                await LoadDataToGridAsync();
             }
             catch (Exception ex)
             {
                 MessageBox.Show($"Error during import: {ex.Message}", "Import Error");
             }
+            finally
+            {
+                btnLoadCsv.Enabled = true;
+            }
         }
 
-        private void btnSearch_Click(object sender, EventArgs e)
+        private async void btnSearch_Click(object sender, EventArgs e)
         {
-            LoadDataToGrid();
+            await LoadDataToGridAsync();
         }
 
-        private void btnExportExcel_Click(object sender, EventArgs e)
+        private async Task LoadDataToGridAsync()
+        {
+            if (!AreFiltersValid())
+            {
+                MessageBox.Show("Search fields can contain only letters, spaces, and hyphens.", "Invalid input", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            btnSearch.Enabled = false;
+            try
+            {
+                var results = await Task.Run(() =>
+                {
+                    using (var db = new AppDbContext())
+                    {
+                        var query = GetFilteredQuery(db);
+                        return query.Take(MaxDisplayRows).ToList();
+                    }
+                });
+
+                dataGridView1.DataSource = results;
+                MessageBox.Show($"Found records: {results.Count}");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Search error: {ex.Message}", "Error");
+            }
+            finally
+            {
+                btnSearch.Enabled = true;
+            }
+        }
+
+        private async void btnExportExcel_Click(object sender, EventArgs e)
         {
             if (!AreFiltersValid())
             {
@@ -101,33 +116,46 @@ namespace CsvToDbApp
                 return;
             }
 
+            saveFileDialog1.FileName = "Persons_Export.xlsx";
+            saveFileDialog1.Filter = "Excel Files|*.xlsx";
+            if (saveFileDialog1.ShowDialog() != DialogResult.OK) return;
+
+            string city = txtCity.Text;
+            string lastName = txtLastName.Text;
+            string firstName = txtFirstName.Text;
+            string surName = txtSurName.Text;
+            string country = txtCountry.Text;
+            DateTime? selectedDate = dtpDate.Checked ? dtpDate.Value.Date : (DateTime?)null;
+
+            btnExportExcel.Enabled = false;
             try
             {
-                saveFileDialog1.FileName = "Persons_Export.xlsx";
-                saveFileDialog1.Filter = "Excel Files|*.xlsx";
-                if (saveFileDialog1.ShowDialog() != DialogResult.OK) return;
-
-                using (var db = new AppDbContext())
+                int exported = await Task.Run(() =>
                 {
-                    var query = GetFilteredQuery(db);
-
-                    if (!query.Any())
+                    using (var db = new AppDbContext())
                     {
-                        MessageBox.Show("No data to export with current filters.", "Export Error");
-                        return;
+                        var query = _filterService.BuildQuery(db, city, lastName, firstName, surName, country, selectedDate);
+                        if (!query.Any()) return 0;
+                        return _excelExporter.Export(query, saveFileDialog1.FileName);
                     }
+                });
 
-                    int exported = _excelExporter.Export(query, saveFileDialog1.FileName);
+                if (exported == 0)
+                    MessageBox.Show("No data to export with current filters.", "Export Error");
+                else
                     MessageBox.Show($"Exported {exported} records to Excel.", "Success");
-                }
             }
             catch (Exception ex)
             {
                 MessageBox.Show($"Error exporting to Excel: {ex.Message}", "Export Error");
             }
+            finally
+            {
+                btnExportExcel.Enabled = true;
+            }
         }
 
-        private void btnExportXml_Click(object sender, EventArgs e)
+        private async void btnExportXml_Click(object sender, EventArgs e)
         {
             if (!AreFiltersValid())
             {
@@ -135,29 +163,42 @@ namespace CsvToDbApp
                 return;
             }
 
+            saveFileDialogXml.FileName = "Persons_Export.xml";
+            saveFileDialogXml.Filter = "XML Files|*.xml";
+            if (saveFileDialogXml.ShowDialog() != DialogResult.OK) return;
+
+            string city = txtCity.Text;
+            string lastName = txtLastName.Text;
+            string firstName = txtFirstName.Text;
+            string surName = txtSurName.Text;
+            string country = txtCountry.Text;
+            DateTime? selectedDate = dtpDate.Checked ? dtpDate.Value.Date : (DateTime?)null;
+
+            btnExportXml.Enabled = false;
             try
             {
-                saveFileDialogXml.FileName = "Persons_Export.xml";
-                saveFileDialogXml.Filter = "XML Files|*.xml";
-                if (saveFileDialogXml.ShowDialog() != DialogResult.OK) return;
-
-                using (var db = new AppDbContext())
+                int exported = await Task.Run(() =>
                 {
-                    var query = GetFilteredQuery(db);
-
-                    if (!query.Any())
+                    using (var db = new AppDbContext())
                     {
-                        MessageBox.Show("No data to export with current filters.", "Export Error");
-                        return;
+                        var query = _filterService.BuildQuery(db, city, lastName, firstName, surName, country, selectedDate);
+                        if (!query.Any()) return 0;
+                        return _xmlExporter.Export(query, saveFileDialogXml.FileName);
                     }
+                });
 
-                    int exported = _xmlExporter.Export(query, saveFileDialogXml.FileName);
+                if (exported == 0)
+                    MessageBox.Show("No data to export with current filters.", "Export Error");
+                else
                     MessageBox.Show($"Exported {exported} records to XML.", "Success");
-                }
             }
             catch (Exception ex)
             {
                 MessageBox.Show($"Error exporting to XML: {ex.Message}", "Export Error");
+            }
+            finally
+            {
+                btnExportXml.Enabled = true;
             }
         }
 
