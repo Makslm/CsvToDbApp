@@ -1,8 +1,9 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Windows.Forms;
 using System.Threading.Tasks;
+using System.Windows.Forms;
 
 namespace CsvToDbApp
 {
@@ -18,12 +19,8 @@ namespace CsvToDbApp
         public Form1()
         {
             InitializeComponent();
-        }
-
-        private IQueryable<Person> GetFilteredQuery(AppDbContext db)
-        {
-            DateTime? selectedDate = dtpDate.Checked ? dtpDate.Value.Date : (DateTime?)null;
-            return _filterService.BuildQuery(db, txtCity.Text, txtLastName.Text, txtFirstName.Text, txtSurName.Text, txtCountry.Text, selectedDate);
+            dataGridView1.ReadOnly = true;
+            UpdateActiveFiltersLabel();
         }
 
         private bool AreFiltersValid()
@@ -33,6 +30,66 @@ namespace CsvToDbApp
                    _filterService.IsValidInput(txtFirstName.Text) &&
                    _filterService.IsValidInput(txtSurName.Text) &&
                    _filterService.IsValidInput(txtCountry.Text);
+        }
+
+        private void UpdateActiveFiltersLabel()
+        {
+            var parts = new List<string>();
+
+            if (!string.IsNullOrWhiteSpace(txtCity.Text)) parts.Add($"City = {txtCity.Text}");
+            if (!string.IsNullOrWhiteSpace(txtLastName.Text)) parts.Add($"LastName = {txtLastName.Text}");
+            if (!string.IsNullOrWhiteSpace(txtFirstName.Text)) parts.Add($"FirstName = {txtFirstName.Text}");
+            if (!string.IsNullOrWhiteSpace(txtSurName.Text)) parts.Add($"SurName = {txtSurName.Text}");
+            if (!string.IsNullOrWhiteSpace(txtCountry.Text)) parts.Add($"Country = {txtCountry.Text}");
+            if (dtpDate.Checked) parts.Add($"Date = {dtpDate.Value:dd.MM.yyyy}");
+
+            lblActiveFilters.Text = parts.Count == 0
+                ? "No filters applied"
+                : "Filters: " + string.Join(", ", parts);
+        }
+
+        private async Task LoadDataToGridAsync()
+        {
+            if (!AreFiltersValid())
+            {
+                MessageBox.Show("Search fields can contain only letters, spaces, and hyphens.", "Invalid input", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            UpdateActiveFiltersLabel();
+
+            string city = txtCity.Text;
+            string lastName = txtLastName.Text;
+            string firstName = txtFirstName.Text;
+            string surName = txtSurName.Text;
+            string country = txtCountry.Text;
+            DateTime? selectedDate = dtpDate.Checked ? dtpDate.Value.Date : (DateTime?)null;
+
+            btnSearch.Enabled = false;
+            try
+            {
+                var result = await Task.Run(() =>
+                {
+                    using (var db = new AppDbContext())
+                    {
+                        var query = _filterService.BuildQuery(db, city, lastName, firstName, surName, country, selectedDate);
+                        int totalCount = query.Count();
+                        var results = query.OrderBy(p => p.Id).Take(MaxDisplayRows).ToList();
+                        return new { TotalCount = totalCount, Results = results };
+                    }
+                });
+
+                dataGridView1.DataSource = result.Results;
+                MessageBox.Show($"Found records: {result.TotalCount}. Displayed: {result.Results.Count}.");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Search error: {ex.Message}", "Error");
+            }
+            finally
+            {
+                btnSearch.Enabled = true;
+            }
         }
 
         private async void btnLoadCsv_Click(object sender, EventArgs e)
@@ -57,6 +114,7 @@ namespace CsvToDbApp
             try
             {
                 var result = await Task.Run(() => _csvImporter.Import(filePath));
+
                 MessageBox.Show(
                     $"Successfully loaded: {result.TotalRecords} records.\n" +
                     $"Skipped: {result.SkippedRecords} rows.\n" +
@@ -64,6 +122,7 @@ namespace CsvToDbApp
                     $"  - Invalid date: {result.InvalidDateCount}\n" +
                     $"  - Empty fields: {result.EmptyFieldCount}",
                     "Import Result");
+
                 await LoadDataToGridAsync();
             }
             catch (Exception ex)
@@ -79,47 +138,6 @@ namespace CsvToDbApp
         private async void btnSearch_Click(object sender, EventArgs e)
         {
             await LoadDataToGridAsync();
-        }
-
-        private async Task LoadDataToGridAsync()
-        {
-            if (!AreFiltersValid())
-            {
-                MessageBox.Show("Search fields can contain only letters, spaces, and hyphens.", "Invalid input", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            btnSearch.Enabled = false;
-            try
-            {
-                var result = await Task.Run(() =>
-                {
-                    using (var db = new AppDbContext())
-                    {
-                        var query = GetFilteredQuery(db);
-
-                        int totalCount = query.Count();
-
-                        var results = query
-                            .OrderBy(p => p.Id)
-                            .Take(MaxDisplayRows)
-                            .ToList();
-
-                        return new { TotalCount = totalCount, Results = results };
-                    }
-                });
-
-                dataGridView1.DataSource = result.Results;
-                MessageBox.Show($"Found records: {result.TotalCount}. Displayed: {result.Results.Count}.");
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Search error: {ex.Message}", "Error");
-            }
-            finally
-            {
-                btnSearch.Enabled = true;
-            }
         }
 
         private async void btnExportExcel_Click(object sender, EventArgs e)
@@ -216,7 +234,7 @@ namespace CsvToDbApp
             }
         }
 
-        private void btnResetFilters_Click(object sender, EventArgs e)
+        private async void btnResetFilters_Click(object sender, EventArgs e)
         {
             txtCity.Text = "";
             txtLastName.Text = "";
@@ -224,6 +242,10 @@ namespace CsvToDbApp
             txtSurName.Text = "";
             txtCountry.Text = "";
             dtpDate.Checked = false;
+
+            UpdateActiveFiltersLabel();
+
+            await LoadDataToGridAsync();
         }
     }
 }

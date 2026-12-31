@@ -43,6 +43,7 @@
             btnResetFilters = new Button();
             btnExportXml = new Button();
             saveFileDialogXml = new SaveFileDialog();
+            lblActiveFilters = new Label();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             SuspendLayout();
             // 
@@ -216,11 +217,21 @@
             btnExportXml.UseVisualStyleBackColor = true;
             btnExportXml.Click += btnExportXml_Click;
             // 
+            // lblActiveFilters
+            // 
+            lblActiveFilters.AutoSize = true;
+            lblActiveFilters.Location = new Point(691, 116);
+            lblActiveFilters.Name = "lblActiveFilters";
+            lblActiveFilters.Size = new Size(97, 15);
+            lblActiveFilters.TabIndex = 18;
+            lblActiveFilters.Text = "No filters applied";
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 517);
+            Controls.Add(lblActiveFilters);
             Controls.Add(btnExportXml);
             Controls.Add(btnResetFilters);
             Controls.Add(btnExportExcel);
@@ -269,5 +280,6 @@
         private Button btnResetFilters;
         private Button btnExportXml;
         private SaveFileDialog saveFileDialogXml;
+        private Label lblActiveFilters;
     }
 }
