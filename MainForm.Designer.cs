@@ -1,6 +1,6 @@
 ﻿namespace CsvToDbApp
 {
-    partial class Form1
+    partial class MainForm
     {
         private System.ComponentModel.IContainer components = null;
 
@@ -22,53 +22,53 @@
         /// </summary>
         private void InitializeComponent()
         {
-            btnLoadCsv = new Button();
-            dataGridView1 = new DataGridView();
-            openFileDialog1 = new OpenFileDialog();
+            btnImportCsv = new Button();
+            personsGrid = new DataGridView();
+            csvFileDialog = new OpenFileDialog();
             City = new Label();
             LastName = new Label();
-            txtCity = new TextBox();
-            txtLastName = new TextBox();
+            txtCityFilter = new TextBox();
+            txtLastNameFilter = new TextBox();
             btnSearch = new Button();
             firstName = new Label();
             surName = new Label();
-            txtSurName = new TextBox();
-            txtFirstName = new TextBox();
+            txtSurNameFilter = new TextBox();
+            txtFirstNameFilter = new TextBox();
             date = new Label();
             country = new Label();
-            txtCountry = new TextBox();
-            dtpDate = new DateTimePicker();
+            txtCountryFilter = new TextBox();
+            dtpDateFilter = new DateTimePicker();
             btnExportExcel = new Button();
-            saveFileDialog1 = new SaveFileDialog();
+            excelSaveDialog = new SaveFileDialog();
             btnResetFilters = new Button();
             btnExportXml = new Button();
-            saveFileDialogXml = new SaveFileDialog();
+            xmlSaveDialog = new SaveFileDialog();
             lblActiveFilters = new Label();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)personsGrid).BeginInit();
             SuspendLayout();
             // 
-            // btnLoadCsv
+            // btnImportCsv
             // 
-            btnLoadCsv.Location = new Point(173, 5);
-            btnLoadCsv.Name = "btnLoadCsv";
-            btnLoadCsv.Size = new Size(111, 23);
-            btnLoadCsv.TabIndex = 0;
-            btnLoadCsv.Text = "Загрузить CSV";
-            btnLoadCsv.UseVisualStyleBackColor = true;
-            btnLoadCsv.Click += btnLoadCsv_Click;
+            btnImportCsv.Location = new Point(173, 5);
+            btnImportCsv.Name = "btnImportCsv";
+            btnImportCsv.Size = new Size(111, 23);
+            btnImportCsv.TabIndex = 0;
+            btnImportCsv.Text = "Загрузить CSV";
+            btnImportCsv.UseVisualStyleBackColor = true;
+            btnImportCsv.Click += btnLoadCsv_Click;
             // 
-            // dataGridView1
+            // personsGrid
             // 
-            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Location = new Point(139, 37);
-            dataGridView1.Name = "dataGridView1";
-            dataGridView1.RowHeadersWidth = 62;
-            dataGridView1.Size = new Size(535, 253);
-            dataGridView1.TabIndex = 1;
+            personsGrid.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            personsGrid.Location = new Point(139, 37);
+            personsGrid.Name = "personsGrid";
+            personsGrid.RowHeadersWidth = 62;
+            personsGrid.Size = new Size(535, 253);
+            personsGrid.TabIndex = 1;
             // 
-            // openFileDialog1
+            // csvFileDialog
             // 
-            openFileDialog1.FileName = "openFileDialog1";
+            csvFileDialog.FileName = "openFileDialog1";
             // 
             // City
             // 
@@ -88,19 +88,19 @@
             LastName.TabIndex = 3;
             LastName.Text = "LastName";
             // 
-            // txtCity
+            // txtCityFilter
             // 
-            txtCity.Location = new Point(375, 373);
-            txtCity.Name = "txtCity";
-            txtCity.Size = new Size(100, 23);
-            txtCity.TabIndex = 4;
+            txtCityFilter.Location = new Point(375, 373);
+            txtCityFilter.Name = "txtCityFilter";
+            txtCityFilter.Size = new Size(100, 23);
+            txtCityFilter.TabIndex = 4;
             // 
-            // txtLastName
+            // txtLastNameFilter
             // 
-            txtLastName.Location = new Point(375, 317);
-            txtLastName.Name = "txtLastName";
-            txtLastName.Size = new Size(100, 23);
-            txtLastName.TabIndex = 5;
+            txtLastNameFilter.Location = new Point(375, 317);
+            txtLastNameFilter.Name = "txtLastNameFilter";
+            txtLastNameFilter.Size = new Size(100, 23);
+            txtLastNameFilter.TabIndex = 5;
             // 
             // btnSearch
             // 
@@ -132,21 +132,21 @@
             surName.TabIndex = 8;
             surName.Text = "SurName";
             // 
-            // txtSurName
+            // txtSurNameFilter
             // 
-            txtSurName.Location = new Point(554, 317);
-            txtSurName.Margin = new Padding(2);
-            txtSurName.Name = "txtSurName";
-            txtSurName.Size = new Size(106, 23);
-            txtSurName.TabIndex = 9;
+            txtSurNameFilter.Location = new Point(554, 317);
+            txtSurNameFilter.Margin = new Padding(2);
+            txtSurNameFilter.Name = "txtSurNameFilter";
+            txtSurNameFilter.Size = new Size(106, 23);
+            txtSurNameFilter.TabIndex = 9;
             // 
-            // txtFirstName
+            // txtFirstNameFilter
             // 
-            txtFirstName.Location = new Point(139, 317);
-            txtFirstName.Margin = new Padding(2);
-            txtFirstName.Name = "txtFirstName";
-            txtFirstName.Size = new Size(106, 23);
-            txtFirstName.TabIndex = 10;
+            txtFirstNameFilter.Location = new Point(139, 317);
+            txtFirstNameFilter.Margin = new Padding(2);
+            txtFirstNameFilter.Name = "txtFirstNameFilter";
+            txtFirstNameFilter.Size = new Size(106, 23);
+            txtFirstNameFilter.TabIndex = 10;
             // 
             // date
             // 
@@ -168,23 +168,23 @@
             country.TabIndex = 12;
             country.Text = "Country";
             // 
-            // txtCountry
+            // txtCountryFilter
             // 
-            txtCountry.Location = new Point(554, 375);
-            txtCountry.Margin = new Padding(2);
-            txtCountry.Name = "txtCountry";
-            txtCountry.Size = new Size(106, 23);
-            txtCountry.TabIndex = 13;
+            txtCountryFilter.Location = new Point(554, 375);
+            txtCountryFilter.Margin = new Padding(2);
+            txtCountryFilter.Name = "txtCountryFilter";
+            txtCountryFilter.Size = new Size(106, 23);
+            txtCountryFilter.TabIndex = 13;
             // 
-            // dtpDate
+            // dtpDateFilter
             // 
-            dtpDate.Checked = false;
-            dtpDate.Location = new Point(139, 372);
-            dtpDate.Margin = new Padding(2);
-            dtpDate.Name = "dtpDate";
-            dtpDate.ShowCheckBox = true;
-            dtpDate.Size = new Size(211, 23);
-            dtpDate.TabIndex = 14;
+            dtpDateFilter.Checked = false;
+            dtpDateFilter.Location = new Point(139, 372);
+            dtpDateFilter.Margin = new Padding(2);
+            dtpDateFilter.Name = "dtpDateFilter";
+            dtpDateFilter.ShowCheckBox = true;
+            dtpDateFilter.Size = new Size(211, 23);
+            dtpDateFilter.TabIndex = 14;
             // 
             // btnExportExcel
             // 
@@ -226,7 +226,7 @@
             lblActiveFilters.TabIndex = 18;
             lblActiveFilters.Text = "No filters applied";
             // 
-            // Form1
+            // MainForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
@@ -235,51 +235,51 @@
             Controls.Add(btnExportXml);
             Controls.Add(btnResetFilters);
             Controls.Add(btnExportExcel);
-            Controls.Add(dtpDate);
-            Controls.Add(txtCountry);
+            Controls.Add(dtpDateFilter);
+            Controls.Add(txtCountryFilter);
             Controls.Add(country);
             Controls.Add(date);
-            Controls.Add(txtFirstName);
-            Controls.Add(txtSurName);
+            Controls.Add(txtFirstNameFilter);
+            Controls.Add(txtSurNameFilter);
             Controls.Add(surName);
             Controls.Add(firstName);
             Controls.Add(btnSearch);
-            Controls.Add(txtLastName);
-            Controls.Add(txtCity);
+            Controls.Add(txtLastNameFilter);
+            Controls.Add(txtCityFilter);
             Controls.Add(LastName);
             Controls.Add(City);
-            Controls.Add(dataGridView1);
-            Controls.Add(btnLoadCsv);
-            Name = "Form1";
-            Text = "Form1";
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
+            Controls.Add(personsGrid);
+            Controls.Add(btnImportCsv);
+            Name = "MainForm";
+            Text = "MainForm";
+            ((System.ComponentModel.ISupportInitialize)personsGrid).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
 
-        private Button btnLoadCsv;
-        private DataGridView dataGridView1;
-        private OpenFileDialog openFileDialog1;
+        private Button btnImportCsv;
+        private DataGridView personsGrid;
+        private OpenFileDialog csvFileDialog;
         private Label City;
         private Label LastName;
-        private TextBox txtCity;
-        private TextBox txtLastName;
+        private TextBox txtCityFilter;
+        private TextBox txtLastNameFilter;
         private Button btnSearch;
         private Label firstName;
         private Label surName;
-        private TextBox txtSurName;
-        private TextBox txtFirstName;
+        private TextBox txtSurNameFilter;
+        private TextBox txtFirstNameFilter;
         private Label date;
         private Label country;
-        private TextBox txtCountry;
-        private DateTimePicker dtpDate;
+        private TextBox txtCountryFilter;
+        private DateTimePicker dtpDateFilter;
         private Button btnExportExcel;
-        private SaveFileDialog saveFileDialog1;
+        private SaveFileDialog excelSaveDialog;
         private Button btnResetFilters;
         private Button btnExportXml;
-        private SaveFileDialog saveFileDialogXml;
+        private SaveFileDialog xmlSaveDialog;
         private Label lblActiveFilters;
     }
 }

@@ -7,7 +7,7 @@ using System.Windows.Forms;
 
 namespace CsvToDbApp
 {
-    public partial class Form1 : Form
+    public partial class MainForm : Form
     {
         private const int MaxDisplayRows = 1000;
 
@@ -16,10 +16,10 @@ namespace CsvToDbApp
         private readonly XmlExporter _xmlExporter = new XmlExporter();
         private readonly PersonFilterService _filterService = new PersonFilterService();
 
-        public Form1()
+        public MainForm()
         {
             InitializeComponent();
-            dataGridView1.ReadOnly = true;
+            personsGrid.ReadOnly = true;
             UpdateActiveFiltersLabel();
         }
 
@@ -27,34 +27,34 @@ namespace CsvToDbApp
         {
             return new PersonFilter
             {
-                City = txtCity.Text,
-                LastName = txtLastName.Text,
-                FirstName = txtFirstName.Text,
-                SurName = txtSurName.Text,
-                Country = txtCountry.Text,
-                Date = dtpDate.Checked ? dtpDate.Value.Date : (DateTime?)null
+                City = txtCityFilter.Text,
+                LastName = txtLastNameFilter.Text,
+                FirstName = txtFirstNameFilter.Text,
+                SurName = txtSurNameFilter.Text,
+                Country = txtCountryFilter.Text,
+                Date = dtpDateFilter.Checked ? dtpDateFilter.Value.Date : (DateTime?)null
             };
         }
 
         private bool AreFiltersValid()
         {
-            return _filterService.IsValidInput(txtCity.Text) &&
-                   _filterService.IsValidInput(txtLastName.Text) &&
-                   _filterService.IsValidInput(txtFirstName.Text) &&
-                   _filterService.IsValidInput(txtSurName.Text) &&
-                   _filterService.IsValidInput(txtCountry.Text);
+            return _filterService.IsValidInput(txtCityFilter.Text) &&
+                   _filterService.IsValidInput(txtLastNameFilter.Text) &&
+                   _filterService.IsValidInput(txtFirstNameFilter.Text) &&
+                   _filterService.IsValidInput(txtSurNameFilter.Text) &&
+                   _filterService.IsValidInput(txtCountryFilter.Text);
         }
 
         private void UpdateActiveFiltersLabel()
         {
             var parts = new List<string>();
 
-            if (!string.IsNullOrWhiteSpace(txtCity.Text)) parts.Add($"City = {txtCity.Text}");
-            if (!string.IsNullOrWhiteSpace(txtLastName.Text)) parts.Add($"LastName = {txtLastName.Text}");
-            if (!string.IsNullOrWhiteSpace(txtFirstName.Text)) parts.Add($"FirstName = {txtFirstName.Text}");
-            if (!string.IsNullOrWhiteSpace(txtSurName.Text)) parts.Add($"SurName = {txtSurName.Text}");
-            if (!string.IsNullOrWhiteSpace(txtCountry.Text)) parts.Add($"Country = {txtCountry.Text}");
-            if (dtpDate.Checked) parts.Add($"Date = {dtpDate.Value:dd.MM.yyyy}");
+            if (!string.IsNullOrWhiteSpace(txtCityFilter.Text)) parts.Add($"City = {txtCityFilter.Text}");
+            if (!string.IsNullOrWhiteSpace(txtLastNameFilter.Text)) parts.Add($"LastName = {txtLastNameFilter.Text}");
+            if (!string.IsNullOrWhiteSpace(txtFirstNameFilter.Text)) parts.Add($"FirstName = {txtFirstNameFilter.Text}");
+            if (!string.IsNullOrWhiteSpace(txtSurNameFilter.Text)) parts.Add($"SurName = {txtSurNameFilter.Text}");
+            if (!string.IsNullOrWhiteSpace(txtCountryFilter.Text)) parts.Add($"Country = {txtCountryFilter.Text}");
+            if (dtpDateFilter.Checked) parts.Add($"Date = {dtpDateFilter.Value:dd.MM.yyyy}");
 
             lblActiveFilters.Text = parts.Count == 0
                 ? "No filters applied"
@@ -87,7 +87,7 @@ namespace CsvToDbApp
                     }
                 });
 
-                dataGridView1.DataSource = result.Results;
+                personsGrid.DataSource = result.Results;
                 MessageBox.Show($"Found records: {result.TotalCount}. Displayed: {result.Results.Count}.");
             }
             catch (Exception ex)
@@ -102,9 +102,9 @@ namespace CsvToDbApp
 
         private async void btnLoadCsv_Click(object sender, EventArgs e)
         {
-            if (openFileDialog1.ShowDialog() != DialogResult.OK) return;
+            if (csvFileDialog.ShowDialog() != DialogResult.OK) return;
 
-            string filePath = openFileDialog1.FileName;
+            string filePath = csvFileDialog.FileName;
 
             if (Path.GetExtension(filePath).ToLower() != ".csv")
             {
@@ -118,7 +118,7 @@ namespace CsvToDbApp
                 return;
             }
 
-            btnLoadCsv.Enabled = false;
+            btnImportCsv.Enabled = false;
             try
             {
                 var result = await Task.Run(() => _csvImporter.Import(filePath));
@@ -139,7 +139,7 @@ namespace CsvToDbApp
             }
             finally
             {
-                btnLoadCsv.Enabled = true;
+                btnImportCsv.Enabled = true;
             }
         }
 
@@ -156,9 +156,9 @@ namespace CsvToDbApp
                 return;
             }
 
-            saveFileDialog1.FileName = "Persons_Export.xlsx";
-            saveFileDialog1.Filter = "Excel Files|*.xlsx";
-            if (saveFileDialog1.ShowDialog() != DialogResult.OK) return;
+            excelSaveDialog.FileName = "Persons_Export.xlsx";
+            excelSaveDialog.Filter = "Excel Files|*.xlsx";
+            if (excelSaveDialog.ShowDialog() != DialogResult.OK) return;
 
             PersonFilter filter = CreateFilterFromUi();
 
@@ -171,7 +171,7 @@ namespace CsvToDbApp
                     {
                         var query = _filterService.BuildQuery(db, filter);
                         if (!query.Any()) return 0;
-                        return _excelExporter.Export(query, saveFileDialog1.FileName);
+                        return _excelExporter.Export(query, excelSaveDialog.FileName);
                     }
                 });
 
@@ -198,9 +198,9 @@ namespace CsvToDbApp
                 return;
             }
 
-            saveFileDialogXml.FileName = "Persons_Export.xml";
-            saveFileDialogXml.Filter = "XML Files|*.xml";
-            if (saveFileDialogXml.ShowDialog() != DialogResult.OK) return;
+            xmlSaveDialog.FileName = "Persons_Export.xml";
+            xmlSaveDialog.Filter = "XML Files|*.xml";
+            if (xmlSaveDialog.ShowDialog() != DialogResult.OK) return;
 
             PersonFilter filter = CreateFilterFromUi();
 
@@ -213,7 +213,7 @@ namespace CsvToDbApp
                     {
                         var query = _filterService.BuildQuery(db, filter);
                         if (!query.Any()) return 0;
-                        return _xmlExporter.Export(query, saveFileDialogXml.FileName);
+                        return _xmlExporter.Export(query, xmlSaveDialog.FileName);
                     }
                 });
 
@@ -234,12 +234,12 @@ namespace CsvToDbApp
 
         private async void btnResetFilters_Click(object sender, EventArgs e)
         {
-            txtCity.Text = "";
-            txtLastName.Text = "";
-            txtFirstName.Text = "";
-            txtSurName.Text = "";
-            txtCountry.Text = "";
-            dtpDate.Checked = false;
+            txtCityFilter.Text = "";
+            txtLastNameFilter.Text = "";
+            txtFirstNameFilter.Text = "";
+            txtSurNameFilter.Text = "";
+            txtCountryFilter.Text = "";
+            dtpDateFilter.Checked = false;
 
             UpdateActiveFiltersLabel();
 

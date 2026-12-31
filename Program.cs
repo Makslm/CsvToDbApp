@@ -15,7 +15,7 @@ namespace CsvToDbApp
                 db.Database.EnsureCreated();
             }
 
-            Application.Run(new Form1());
+            Application.Run(new MainForm());
         }
     }
 }
