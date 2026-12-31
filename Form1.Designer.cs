@@ -220,7 +220,7 @@
             // lblActiveFilters
             // 
             lblActiveFilters.AutoSize = true;
-            lblActiveFilters.Location = new Point(691, 116);
+            lblActiveFilters.Location = new Point(52, 423);
             lblActiveFilters.Name = "lblActiveFilters";
             lblActiveFilters.Size = new Size(97, 15);
             lblActiveFilters.TabIndex = 18;

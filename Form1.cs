@@ -23,6 +23,19 @@ namespace CsvToDbApp
             UpdateActiveFiltersLabel();
         }
 
+        private PersonFilter CreateFilterFromUi()
+        {
+            return new PersonFilter
+            {
+                City = txtCity.Text,
+                LastName = txtLastName.Text,
+                FirstName = txtFirstName.Text,
+                SurName = txtSurName.Text,
+                Country = txtCountry.Text,
+                Date = dtpDate.Checked ? dtpDate.Value.Date : (DateTime?)null
+            };
+        }
+
         private bool AreFiltersValid()
         {
             return _filterService.IsValidInput(txtCity.Text) &&
@@ -58,12 +71,7 @@ namespace CsvToDbApp
 
             UpdateActiveFiltersLabel();
 
-            string city = txtCity.Text;
-            string lastName = txtLastName.Text;
-            string firstName = txtFirstName.Text;
-            string surName = txtSurName.Text;
-            string country = txtCountry.Text;
-            DateTime? selectedDate = dtpDate.Checked ? dtpDate.Value.Date : (DateTime?)null;
+            PersonFilter filter = CreateFilterFromUi();
 
             btnSearch.Enabled = false;
             try
@@ -72,7 +80,7 @@ namespace CsvToDbApp
                 {
                     using (var db = new AppDbContext())
                     {
-                        var query = _filterService.BuildQuery(db, city, lastName, firstName, surName, country, selectedDate);
+                        var query = _filterService.BuildQuery(db, filter);
                         int totalCount = query.Count();
                         var results = query.OrderBy(p => p.Id).Take(MaxDisplayRows).ToList();
                         return new { TotalCount = totalCount, Results = results };
@@ -152,12 +160,7 @@ namespace CsvToDbApp
             saveFileDialog1.Filter = "Excel Files|*.xlsx";
             if (saveFileDialog1.ShowDialog() != DialogResult.OK) return;
 
-            string city = txtCity.Text;
-            string lastName = txtLastName.Text;
-            string firstName = txtFirstName.Text;
-            string surName = txtSurName.Text;
-            string country = txtCountry.Text;
-            DateTime? selectedDate = dtpDate.Checked ? dtpDate.Value.Date : (DateTime?)null;
+            PersonFilter filter = CreateFilterFromUi();
 
             btnExportExcel.Enabled = false;
             try
@@ -166,7 +169,7 @@ namespace CsvToDbApp
                 {
                     using (var db = new AppDbContext())
                     {
-                        var query = _filterService.BuildQuery(db, city, lastName, firstName, surName, country, selectedDate);
+                        var query = _filterService.BuildQuery(db, filter);
                         if (!query.Any()) return 0;
                         return _excelExporter.Export(query, saveFileDialog1.FileName);
                     }
@@ -199,12 +202,7 @@ namespace CsvToDbApp
             saveFileDialogXml.Filter = "XML Files|*.xml";
             if (saveFileDialogXml.ShowDialog() != DialogResult.OK) return;
 
-            string city = txtCity.Text;
-            string lastName = txtLastName.Text;
-            string firstName = txtFirstName.Text;
-            string surName = txtSurName.Text;
-            string country = txtCountry.Text;
-            DateTime? selectedDate = dtpDate.Checked ? dtpDate.Value.Date : (DateTime?)null;
+            PersonFilter filter = CreateFilterFromUi();
 
             btnExportXml.Enabled = false;
             try
@@ -213,7 +211,7 @@ namespace CsvToDbApp
                 {
                     using (var db = new AppDbContext())
                     {
-                        var query = _filterService.BuildQuery(db, city, lastName, firstName, surName, country, selectedDate);
+                        var query = _filterService.BuildQuery(db, filter);
                         if (!query.Any()) return 0;
                         return _xmlExporter.Export(query, saveFileDialogXml.FileName);
                     }

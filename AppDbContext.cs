@@ -1,6 +1,4 @@
-﻿using DocumentFormat.OpenXml.InkML;
-using Microsoft.EntityFrameworkCore;
-using System.Collections.Generic;
+﻿using Microsoft.EntityFrameworkCore;
 
 namespace CsvToDbApp
 {
@@ -10,7 +8,7 @@ namespace CsvToDbApp
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            optionsBuilder.UseSqlServer(@"Server=(localdb)\MSSQLLocalDB;Database=CsvTestDb;Trusted_Connection=True;");
+            optionsBuilder.UseSqlServer(DatabaseSettings.ConnectionString);
         }
     }
 }

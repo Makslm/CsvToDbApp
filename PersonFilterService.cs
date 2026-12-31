@@ -12,29 +12,27 @@ namespace CsvToDbApp
             return input.All(c => char.IsLetter(c) || c == ' ' || c == '-');
         }
 
-        public IQueryable<Person> BuildQuery(
-            AppDbContext db,
-            string city, string lastName, string firstName, string surName, string country, DateTime? date)
+        public IQueryable<Person> BuildQuery(AppDbContext db, PersonFilter filter)
         {
             var query = db.Persons.AsNoTracking().AsQueryable();
 
-            if (!string.IsNullOrWhiteSpace(city))
-                query = query.Where(p => p.City.Contains(city.Trim()));
+            if (!string.IsNullOrWhiteSpace(filter.City))
+                query = query.Where(p => p.City.Contains(filter.City.Trim()));
 
-            if (!string.IsNullOrWhiteSpace(lastName))
-                query = query.Where(p => p.LastName.Contains(lastName.Trim()));
+            if (!string.IsNullOrWhiteSpace(filter.LastName))
+                query = query.Where(p => p.LastName.Contains(filter.LastName.Trim()));
 
-            if (!string.IsNullOrWhiteSpace(firstName))
-                query = query.Where(p => p.FirstName.Contains(firstName.Trim()));
+            if (!string.IsNullOrWhiteSpace(filter.FirstName))
+                query = query.Where(p => p.FirstName.Contains(filter.FirstName.Trim()));
 
-            if (!string.IsNullOrWhiteSpace(surName))
-                query = query.Where(p => p.SurName.Contains(surName.Trim()));
+            if (!string.IsNullOrWhiteSpace(filter.SurName))
+                query = query.Where(p => p.SurName.Contains(filter.SurName.Trim()));
 
-            if (!string.IsNullOrWhiteSpace(country))
-                query = query.Where(p => p.Country.Contains(country.Trim()));
+            if (!string.IsNullOrWhiteSpace(filter.Country))
+                query = query.Where(p => p.Country.Contains(filter.Country.Trim()));
 
-            if (date.HasValue)
-                query = query.Where(p => p.Date == date.Value.Date);
+            if (filter.Date.HasValue)
+                query = query.Where(p => p.Date == filter.Date.Value.Date);
 
             return query;
         }
